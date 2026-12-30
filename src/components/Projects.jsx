@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { ArrowUpRight, ChevronDown, Github, ExternalLink } from 'lucide-react'
 import { useInView } from '../hooks/useInView'
+import { useSpotlight } from '../hooks/useSpotlight'
 import { caseStudyLens, projects } from '../data/projects'
+import RevealWords from './RevealWords'
 
 const ProjectIframe = ({ url, title }) => {
   const containerRef = useRef(null)
@@ -186,11 +188,13 @@ const CaseStudyBody = ({ project, className = '' }) => (
 
 const FeaturedCard = ({ project, index, wide }) => {
   const primaryUrl = project.live || project.github
+  const spotlight = useSpotlight()
 
   return (
     <article
       id={project.slug}
-      className={`group card-lift scroll-mt-24 rounded-2xl border border-line bg-surface overflow-hidden shadow-soft hover:border-line-strong ${
+      {...spotlight}
+      className={`group spotlight-card scroll-mt-24 rounded-2xl border border-line bg-surface overflow-hidden shadow-soft ${
         wide ? 'md:col-span-2' : ''
       }`}
     >
@@ -375,11 +379,14 @@ const Projects = () => {
           className={`reveal ${headVisible ? 'visible' : ''}`}
         >
           <p className="section-label">Portfolio · Case studies</p>
-          <h2 className="section-title">
-            Problems solved.
-            <br />
-            <span className="italic text-accent">Value created.</span>
-          </h2>
+          <RevealWords
+            as="h2"
+            className="section-title"
+            lines={[
+              [{ text: 'Problems solved.' }],
+              [{ text: 'Value created.', className: 'italic text-accent' }],
+            ]}
+          />
           <p className="section-desc max-w-2xl">
             I build products for the messiness of real life — not just clean
             screenshots. Every case below starts with the problem people face,

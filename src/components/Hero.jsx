@@ -1,13 +1,35 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { useInView } from '../hooks/useInView'
 import { highlightedProjects } from '../data/projects'
+import RevealWords from './RevealWords'
 
 const Hero = () => {
   const [ref, visible] = useInView(0.05)
+  const sectionRef = useRef(null)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = null
+    const update = () => {
+      frame = null
+      const p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight))
+      sectionRef.current?.style.setProperty('--p', String(p))
+    }
+    const onScroll = () => {
+      if (frame == null) frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (frame != null) window.cancelAnimationFrame(frame)
+    }
+  }, [])
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       className="relative min-h-[100svh] pt-28 px-4 pb-6 md:pt-28 md:px-8 md:pb-8 flex flex-col bg-canvas bg-hero-glow"
     >
@@ -20,7 +42,10 @@ const Hero = () => {
         }`}
       >
         {/* Main Statement Box - Spans 3 cols */}
-        <div className="md:col-span-3 md:row-span-2 border border-line bg-surface p-8 md:p-10 flex flex-col justify-between gap-8 card-lift hover:border-line-strong group">
+        <div
+          style={{ '--depth': '-10px' }}
+          className="md:col-span-3 md:row-span-2 border border-line bg-surface p-8 md:p-10 flex flex-col justify-between gap-8 parallax-layer hover:border-line-strong group"
+        >
           <div className="flex items-center justify-between gap-4">
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-ink-faint">
               01 / Vision
@@ -34,10 +59,14 @@ const Hero = () => {
             </a>
           </div>
           <div className="border-t border-line pt-8">
-            <h1 className="font-serif text-[2.6rem] md:text-6xl lg:text-[4.5rem] text-ink leading-[1.05] tracking-tight">
-              Engineering products for <br />
-              <span className="italic text-accent">web, mobile, &amp; blockchain.</span>
-            </h1>
+            <RevealWords
+              as="h1"
+              className="font-serif text-[2.6rem] md:text-6xl lg:text-[4.5rem] text-ink leading-[1.05] tracking-tight"
+              lines={[
+                [{ text: 'Engineering products for' }],
+                [{ text: 'web, mobile, & blockchain.', className: 'italic text-accent' }],
+              ]}
+            />
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono uppercase tracking-[0.14em] text-ink-faint">
             <span className="text-ink-muted">Trusted by</span>
@@ -52,7 +81,10 @@ const Hero = () => {
         </div>
 
         {/* Availability Box */}
-        <div className="border border-line bg-surface p-8 flex flex-col justify-between gap-10 card-lift hover:border-line-strong">
+        <div
+          style={{ '--depth': '8px' }}
+          className="border border-line bg-surface p-8 flex flex-col justify-between gap-10 parallax-layer hover:border-line-strong"
+        >
           <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-ink-faint">
             02 / Status
           </span>
@@ -71,7 +103,10 @@ const Hero = () => {
         </div>
 
         {/* Location Box */}
-        <div className="border border-line bg-surface p-8 flex flex-col justify-between gap-10 card-lift hover:border-line-strong overflow-hidden relative">
+        <div
+          style={{ '--depth': '14px' }}
+          className="border border-line bg-surface p-8 flex flex-col justify-between gap-10 parallax-layer hover:border-line-strong overflow-hidden relative"
+        >
           <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-ink via-transparent to-transparent pointer-events-none" />
           <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-ink-faint relative z-10">
             03 / Location
@@ -83,7 +118,10 @@ const Hero = () => {
         </div>
 
         {/* About Box - Spans 2 cols */}
-        <div className="md:col-span-2 border border-line bg-surface p-8 md:p-10 flex flex-col justify-start gap-8 card-lift hover:border-line-strong">
+        <div
+          style={{ '--depth': '-6px' }}
+          className="md:col-span-2 border border-line bg-surface p-8 md:p-10 flex flex-col justify-start gap-8 parallax-layer hover:border-line-strong"
+        >
           <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-ink-faint">
             04 / About
           </span>
@@ -96,7 +134,10 @@ const Hero = () => {
         {/* Trust & Actions - Spans 2 cols */}
         <div className="md:col-span-2 grid grid-rows-2 gap-4">
           {/* Flagship work highlight */}
-          <div className="border border-line bg-surface p-6 flex flex-col justify-between card-lift hover:border-line-strong">
+          <div
+            style={{ '--depth': '10px' }}
+            className="border border-line bg-surface p-6 flex flex-col justify-between parallax-layer hover:border-line-strong"
+          >
             <div className="flex items-center justify-between gap-4 mb-3">
               <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-ink-faint">
                 05 / Best work
