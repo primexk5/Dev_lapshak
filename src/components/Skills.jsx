@@ -9,12 +9,17 @@ import {
   SiNodedotjs,
   SiExpress,
   SiPostgresql,
+  SiPython,
+  SiFastapi,
+  SiRedis,
+  SiCelery,
   SiDocker,
   SiGithub,
   SiTailwindcss,
   SiSolidity,
   SiRust,
   SiSolana,
+  SiNear,
 } from 'react-icons/si'
 
 const tech = [
@@ -25,11 +30,16 @@ const tech = [
   { name: 'Next.js', icon: SiNextdotjs },
   { name: 'Node.js', icon: SiNodedotjs },
   { name: 'Express', icon: SiExpress },
+  { name: 'Python', icon: SiPython },
+  { name: 'FastAPI', icon: SiFastapi },
   { name: 'PostgreSQL', icon: SiPostgresql },
+  { name: 'Redis', icon: SiRedis },
+  { name: 'Celery', icon: SiCelery },
   { name: 'Solidity', icon: SiSolidity },
   { name: 'Rust', icon: SiRust },
-  { name: 'Solana', icon: SiSolana },
   { name: 'Cairo', icon: Hexagon },
+  { name: 'Solana', icon: SiSolana },
+  { name: 'NEAR', icon: SiNear },
   { name: 'Docker', icon: SiDocker },
   { name: 'Tailwind', icon: SiTailwindcss },
   { name: 'GitHub', icon: SiGithub },
@@ -76,14 +86,14 @@ const Skills = () => {
           ref={bodyRef}
           className={`reveal reveal-delay-1 ${bodyVisible ? 'visible' : ''}`}
         >
-          {/* Tech marquee-style grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-7 gap-3 mb-16">
+          {/* Tech grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 mb-16">
             {tech.map((item) => {
               const Icon = item.icon
               return (
                 <div
                   key={item.name}
-                  className="flex items-center gap-3 rounded-xl border border-line bg-canvas/60 px-4 py-3.5 hover:border-accent/30 hover:bg-accent-soft/40 transition-colors duration-300"
+                  className="flex items-center gap-3 rounded-xl border border-line bg-canvas/60 px-4 py-3.5 hover:border-accent/40 hover:bg-accent-soft/40 transition-colors duration-300"
                 >
                   <Icon className="w-5 h-5 text-ink-soft shrink-0" aria-hidden />
                   <span className="text-sm font-medium text-ink-soft truncate">
@@ -97,8 +107,11 @@ const Skills = () => {
           {/* Pillars */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {pillars.map((p, i) => (
-              <div key={p.title} className="relative pl-5 border-l-2 border-line hover:border-accent transition-colors duration-300">
-                <span className="absolute -left-[9px] top-0 flex h-4 w-4 items-center justify-center rounded-full bg-canvas border border-line text-[10px] font-mono text-ink-faint">
+              <div
+                key={p.title}
+                className="group relative pl-6 border-l border-line hover:border-accent transition-colors duration-300"
+              >
+                <span className="absolute -left-[9px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-surface border border-line text-[10px] font-mono text-ink-faint group-hover:border-accent group-hover:text-accent transition-colors">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3 className="font-serif text-xl text-ink mb-2.5">{p.title}</h3>

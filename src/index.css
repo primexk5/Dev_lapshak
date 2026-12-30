@@ -39,6 +39,7 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   section[id] {
@@ -49,8 +50,12 @@
     @apply bg-canvas text-ink font-sans text-base leading-relaxed;
   }
 
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
   ::selection {
-    @apply bg-accent text-white;
+    @apply bg-accent text-canvas;
   }
 
   :focus-visible {
@@ -68,7 +73,7 @@
   }
 
   .section-label {
-    @apply inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent mb-5;
+    @apply inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent mb-5;
   }
 
   .section-label::before {
@@ -96,7 +101,7 @@
 
   .btn-accent {
     @apply inline-flex items-center justify-center gap-2
-      bg-accent text-white text-sm font-medium tracking-wide
+      bg-accent text-canvas text-sm font-semibold tracking-wide
       px-6 py-3 rounded-full
       hover:bg-accent-hover
       active:scale-[0.98]
@@ -122,8 +127,8 @@
 
   .input-field {
     @apply w-full bg-night-soft border border-night-line rounded-xl
-      px-4 py-3 text-sm text-surface placeholder:text-night-muted/60
-      focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30
+      px-4 py-3 text-sm text-ink placeholder:text-night-muted/70
+      focus:outline-none focus:border-accent/70 focus:ring-1 focus:ring-accent/40
       transition-all duration-200;
   }
 
@@ -187,7 +192,7 @@
   pointer-events: none;
   position: absolute;
   inset: 0;
-  opacity: 0.35;
+  opacity: 0.2;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
   z-index: 1;
@@ -216,22 +221,33 @@
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #09090b;
+    background: #06080c;
   }
   ::-webkit-scrollbar-thumb {
-    background: #3f3f46;
+    background: #2b3442;
     border-radius: 999px;
-    border: 2px solid #09090b;
+    border: 2px solid #06080c;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #52525b;
+    background: #364051;
   }
 }
 
-@layer utilities {
-  /* Cache Buster: Force soft shadows for light theme without requiring server restart */
-  .shadow-soft { box-shadow: 0 4px 20px -2px rgba(28, 25, 23, 0.05), 0 0 3px rgba(28, 25, 23, 0.02) !important; }
-  .shadow-lift { box-shadow: 0 10px 40px -4px rgba(28, 25, 23, 0.08), 0 4px 12px rgba(28, 25, 23, 0.04) !important; }
-  .shadow-glow { box-shadow: 0 0 0 1px rgba(35, 101, 81, 0.1), 0 8px 32px rgba(35, 101, 81, 0.12) !important; }
-  .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(28, 25, 23, 0.15) !important; }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }

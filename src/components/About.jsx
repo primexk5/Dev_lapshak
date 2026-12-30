@@ -4,7 +4,7 @@ import { useInView } from '../hooks/useInView'
 const stats = [
   { value: '20+', label: 'Projects shipped' },
   { value: '3+', label: 'Years of experience' },
-  { value: 'Full stack', label: '& Blockchain delivery' },
+  { value: 'Web3', label: 'Base · Solana · Starknet' },
 ]
 
 const About = () => {
@@ -65,6 +65,33 @@ const About = () => {
                 their place in the codebase.”
               </p>
             </blockquote>
+
+            <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {[
+                {
+                  label: 'Problem first',
+                  body: 'Start with the real friction, not a feature list.',
+                },
+                {
+                  label: 'Impact you can point to',
+                  body: 'Ship something people actually use and rely on.',
+                },
+                {
+                  label: 'Value that lasts',
+                  body: 'Build for communities and economics that sustain themselves.',
+                },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-line bg-surface p-4"
+                >
+                  <p className="text-xs font-semibold text-ink">{item.label}</p>
+                  <p className="mt-1 text-xs text-ink-muted leading-relaxed">
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
 
             <div className="pt-4 flex flex-wrap gap-3">
               <a href="#contact" className="btn-primary">

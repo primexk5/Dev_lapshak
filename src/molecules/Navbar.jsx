@@ -1,17 +1,18 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
-import { Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 
 const navLinks = [
-  { name: 'Work', href: '#projects' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'About', href: '#about' },
+  { name: 'Work', href: '#projects', section: 'projects' },
+  { name: 'Skills', href: '#skills', section: 'skills' },
+  { name: 'About', href: '#about', section: 'about' },
   { name: 'Resume', href: '/Barnabas_Resume.pdf', external: true },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Contact', href: '#contact', section: 'contact' },
 ]
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
   const toggleRef = useRef(null)
   const closeBtnRef = useRef(null)
 
@@ -24,13 +25,37 @@ const Navbar = () => {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
+    const sections = ['home', 'projects', 'skills', 'about', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean)
+
+    if (!sections.length || !window.IntersectionObserver) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (current) setActiveSection(current.target.id)
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.1, 0.25] }
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    return () => {
+      document.body.style.overflow = ''
+    }
   }, [isOpen])
 
   useEffect(() => {
@@ -58,32 +83,45 @@ const Navbar = () => {
         isOpen
           ? 'bg-canvas border-b border-line'
           : scrolled
-          ? 'bg-canvas/90 backdrop-blur-xl border-b border-line/80 shadow-soft'
+          ? 'bg-canvas/90 backdrop-blur-xl border-b border-line shadow-soft'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
       <div className="container-page relative z-50">
-        <div className="flex items-center justify-between h-[4.25rem]">
+        <div className="flex items-center justify-between h-[4.5rem]">
           <a href="#home" className="flex items-center gap-3 group relative z-50">
-            <span className="text-2xl font-serif tracking-tight text-ink">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-canvas font-serif text-lg leading-none tracking-tight shadow-glow group-hover:bg-accent-hover transition-colors duration-300">
+              DL
+            </span>
+            <span className="text-xl font-serif tracking-tight text-ink">
               Dev_lapshak
             </span>
           </a>
 
           <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                target={link.external ? '_blank' : undefined}
-                rel={link.external ? 'noopener noreferrer' : undefined}
-                className="px-3.5 py-2 text-[13px] font-medium text-ink-muted hover:text-ink transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = link.section && activeSection === link.section
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`relative px-3.5 py-2 text-[13px] font-medium transition-colors duration-200 ${
+                    isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {link.name}
+                  {isActive && (
+                    <span className="absolute left-3.5 right-3.5 -bottom-0.5 h-px bg-accent" />
+                  )}
+                </a>
+              )
+            })}
             <a href="#contact" className="btn-primary ml-3 !py-2.5 !px-5 text-[13px]">
               Hire me
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </nav>
 
@@ -102,7 +140,7 @@ const Navbar = () => {
       </div>
 
       {/* Backdrop */}
-      <div 
+      <div
         className={`md:hidden fixed inset-0 z-[105] bg-ink/10 backdrop-blur-sm transition-all duration-300 ${
           isOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
         }`}
@@ -119,7 +157,7 @@ const Navbar = () => {
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        <div className="flex items-center justify-end h-[4.25rem] px-6 sm:px-8">
+        <div className="flex items-center justify-end h-[4.5rem] px-6 sm:px-8">
           <button
             ref={closeBtnRef}
             type="button"
@@ -152,12 +190,9 @@ const Navbar = () => {
             ))}
           </nav>
           <div className="mt-auto pt-8">
-            <a
-              href="#contact"
-              onClick={closeMenu}
-              className="btn-accent w-full"
-            >
+            <a href="#contact" onClick={closeMenu} className="btn-accent w-full">
               Hire me
+              <ArrowUpRight className="w-4 h-4" />
             </a>
             <p className="mt-4 text-center text-sm text-ink-faint">
               Open to full-time &amp; contract roles

@@ -7,30 +7,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: '#F6F0E6',
-        surface: '#FAF7F2',
+        canvas: '#0E141C',
+        surface: '#151D28',
         ink: {
-          DEFAULT: '#1c1917',
-          soft: '#44403c',
-          muted: '#57534e',
-          faint: '#a8a29e',
+          DEFAULT: '#F3EFEA',
+          soft: '#DDD7D0',
+          muted: '#AEB6C2',
+          faint: '#7A8492',
         },
         line: {
-          DEFAULT: '#e7e5e4',
-          strong: '#d6d3d1',
+          DEFAULT: '#232B36',
+          strong: '#364051',
         },
         accent: {
-          DEFAULT: '#236551',
-          soft: '#eef6f3',
-          hover: '#1b4f40',
-          glow: 'rgba(35, 101, 81, 0.15)',
+          DEFAULT: '#D4895A',
+          soft: '#2A1E17',
+          hover: '#E5A172',
+          glow: 'rgba(212, 137, 90, 0.18)',
         },
         night: {
-          DEFAULT: '#09090b',
-          soft: '#18181b',
-          card: '#27272a',
-          line: '#3f3f46',
-          muted: '#a1a1aa',
+          DEFAULT: '#06080C',
+          soft: '#0E131B',
+          card: '#181F2B',
+          line: '#2B3442',
+          muted: '#98A2B0',
         },
       },
       fontFamily: {
@@ -66,13 +66,14 @@ export default {
         content: '1180px',
       },
       boxShadow: {
-        soft: '0 4px 20px -2px rgba(28, 25, 23, 0.05), 0 0 3px rgba(28, 25, 23, 0.02)',
-        lift: '0 10px 40px -4px rgba(28, 25, 23, 0.08), 0 4px 12px rgba(28, 25, 23, 0.04)',
-        glow: '0 0 0 1px rgba(35, 101, 81, 0.1), 0 8px 32px rgba(35, 101, 81, 0.12)',
+        soft: '0 4px 24px -2px rgba(0, 0, 0, 0.35), 0 0 1px rgba(255, 255, 255, 0.03)',
+        lift: '0 14px 40px -6px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3)',
+        glow: '0 0 0 1px rgba(212, 137, 90, 0.18), 0 8px 32px rgba(212, 137, 90, 0.12)',
+        '2xl': '0 25px 60px -12px rgba(0, 0, 0, 0.65)',
       },
       backgroundImage: {
         'grain': "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E\")",
-        'hero-glow': 'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(31,107,79,0.12), transparent), radial-gradient(ellipse 60% 40% at 100% 0%, rgba(230,200,160,0.2), transparent)',
+        'hero-glow': 'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212,137,90,0.14), transparent), radial-gradient(ellipse 60% 40% at 100% 0%, rgba(70,110,155,0.12), transparent)',
       },
       keyframes: {
         'fade-up': {

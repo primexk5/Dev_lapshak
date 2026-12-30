@@ -74,8 +74,8 @@ const Footer = () => {
             </p>
             <p className="mt-3 text-sm text-ink-muted leading-relaxed">
               Full stack &amp; blockchain developer in Jos, Nigeria. Building
-              refined web, mobile, and blockchain products for teams that care
-              about craft.
+              web, mobile, and on-chain products that solve real problems and
+              create lasting value for the people behind them.
             </p>
           </div>
 
@@ -146,7 +146,7 @@ const Footer = () => {
 
       <p
         aria-hidden="true"
-        className="mt-4 text-center font-serif leading-none text-[17vw] lg:text-[13rem] text-ink/[0.04] tracking-tight select-none pointer-events-none"
+        className="mt-4 text-center font-serif leading-none text-[17vw] lg:text-[13rem] text-ink/[0.06] tracking-tight select-none pointer-events-none"
       >
         Dev_lapshak
       </p>

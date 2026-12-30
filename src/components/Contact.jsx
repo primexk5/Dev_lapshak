@@ -3,11 +3,16 @@ import { AlertCircle, ArrowUpRight, Check, Loader2, Mail, MapPin, Phone, X } fro
 import emailjs from '@emailjs/browser'
 import { useInView } from '../hooks/useInView'
 
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_6ko5cur'
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_wsm75xe'
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'BEBVpFZr0aIUCAska'
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+const emailjsConfigured = Boolean(
+  EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY
+)
 
-emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY })
+if (emailjsConfigured) {
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY })
+}
 
 const initialData = { from_name: '', user_email: '', subject: '', message: '' }
 
@@ -83,6 +88,11 @@ const Contact = () => {
     setError('')
     if (Object.keys(nextErrors).length > 0) return
 
+    if (!emailjsConfigured) {
+      setError('The contact form is not configured yet. Please email me directly and I will reply soon.')
+      return
+    }
+
     setIsSubmitting(true)
     try {
       await emailjs.sendForm(
@@ -104,7 +114,7 @@ const Contact = () => {
   return (
     <section id="contact" className="relative section">
       <div className="container-page relative z-10">
-        <div className="bg-night text-[#fafafa] rounded-[2.5rem] p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden">
+        <div className="bg-night text-ink rounded-[2.5rem] p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden">
           {/* Subtle noise texture for the dark card */}
           <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22 opacity=%220.08%22/%3E%3C/svg%3E')] mix-blend-overlay pointer-events-none" />
           
@@ -120,7 +130,7 @@ const Contact = () => {
                 <span className="w-6 h-px bg-accent" />
                 Contact
               </p>
-              <h2 className="font-serif text-display text-surface">
+              <h2 className="font-serif text-display text-ink">
                 Let&apos;s build
                 <span className="italic text-night-muted"> something solid.</span>
               </h2>
@@ -152,7 +162,7 @@ const Contact = () => {
                         <span className="block text-[11px] font-mono uppercase tracking-wider text-night-muted mb-0.5">
                           {item.label}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-sm text-surface group-hover:text-accent transition-colors">
+                        <span className="inline-flex items-center gap-1 text-sm text-ink group-hover:text-accent transition-colors">
                           {item.value}
                           {item.href.startsWith('http') && (
                             <ArrowUpRight className="w-3.5 h-3.5 opacity-50" />
@@ -280,7 +290,7 @@ const Contact = () => {
               {submitted && (
                 <div
                   role="status"
-                  className="flex items-start gap-3 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3.5 text-sm text-accent-soft"
+                  className="flex items-start gap-3 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3.5 text-sm text-accent"
                 >
                   <Check className="w-4 h-4 mt-0.5 shrink-0" />
                   <p>
@@ -300,7 +310,7 @@ const Contact = () => {
                     {error}{' '}
                     <a
                       href="mailto:lapshakbarnabas4@gmail.com"
-                      className="text-surface underline underline-offset-2 hover:text-accent transition-colors"
+                      className="text-ink underline underline-offset-2 hover:text-accent transition-colors"
                     >
                       Write directly
                     </a>
@@ -320,7 +330,7 @@ const Contact = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting || submitted}
-                  className="btn-accent min-w-[160px]"
+                  className="btn-accent w-full sm:w-auto sm:min-w-[160px]"
                 >
                   {isSubmitting ? (
                     <>
@@ -338,7 +348,7 @@ const Contact = () => {
                   Prefer email?{' '}
                   <a
                     href="mailto:lapshakbarnabas4@gmail.com"
-                    className="text-surface underline underline-offset-2 hover:text-accent transition-colors"
+                    className="text-ink underline underline-offset-2 hover:text-accent transition-colors"
                   >
                     Write directly
                   </a>
